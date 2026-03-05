@@ -1,0 +1,27 @@
+#This is Application Related
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+
+#This is Cloud Configuration Server Related
+  cloud:
+    config:
+      server:
+        git:
+          uri: file:///C:/nexchat/nexchat/config-repo
+          default-label: main
+          clone-on-start: true
+          force-pull: true
+
+ # This is Actuator related
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh
+  endpoint:
+    health:
+      show-details: always

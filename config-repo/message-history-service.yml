@@ -1,0 +1,8 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: message-history-service
+  datasource:
+    url: jdbc:postgresql://postgresql:5432/messagedb
