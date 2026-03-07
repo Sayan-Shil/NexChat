@@ -1,0 +1,32 @@
+server:
+  port: 8761
+
+spring:
+  application:
+     name: eureka-server
+
+  config:
+    import: optional:configserver:http://config-server:8888
+
+
+eureka:
+  instance:
+    hostname: eureka-server
+  client:
+    fetch-registry: false
+    register-with-eureka: false
+
+  server:
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 3000
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh
+  endpoint:
+    health:
+      show-details: always
+

@@ -1,7 +1,20 @@
-FROM maven:3.9.6-eclipse-temurin-25 AS builder
+FROM maven:3.9.6-eclipse-temurin-17 AS builder
 WORKDIR /build
 COPY pom.xml .
-COPY infrastructure/config-server/pom.xml infrastructure/config-server/pom.xml
+RUN mkdir -p infrastructure/config-server
+RUN mkdir -p infrastructure/eureka-server
+RUN mkdir -p infrastructure/api-gateway
+RUN mkdir -p services/auth-service
+
+COPY infrastructure/config-server/pom.xml \
+     infrastructure/config-server/pom.xml
+COPY infrastructure/eureka-server/pom.xml \
+     infrastructure/eureka-server/pom.xml
+COPY infrastructure/api-gateway/pom.xml \
+     infrastructure/api-gateway/pom.xml
+COPY services/auth-service/pom.xml \
+     services/auth-service/pom.xml
+
 RUN mvn dependency:go-offline \
     -pl infrastructure/config-server \
     --no-transfer-progress
@@ -14,7 +27,7 @@ RUN mvn clean package \
     -DskipTests \
     --no-transfer-progress
 
-FROM eclipse-temurin:25-jre-alpine AS runner
+FROM eclipse-temurin:17-jre-alpine AS runner
 
 RUN addgroup -S nexchat && adduser -S nexchat -G nexchat
 
